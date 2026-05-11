@@ -1,0 +1,121 @@
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background: linear-gradient(135deg, #fff0f3 0%, #ffe4e1 100%);
+    font-family: 'Quicksand', sans-serif;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.iphone-screen {
+    width: 100%;
+    max-width: 400px;
+    height: 100%;
+    padding: 60px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+h1 { color: #ff85a1; font-size: 1.8rem; margin-bottom: 5px; }
+p { color: #ffb3c1; font-size: 0.9rem; }
+
+.jar-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+/* Update CSS Opsi 2: Heartbeat */
+.jar-icon {
+    width: 180px; /* Pertahankan ukurannya */
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    filter: drop-shadow(0 15px 25px rgba(255, 133, 161, 0.4));
+    cursor: pointer;
+
+    /* Tambahkan baris ini buat animasi */
+    animation: heartbeat 2s ease-in-out infinite;
+}
+
+/* Kunci animasi untuk Opsi 2 */
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.08); /* Membesar sedikit */
+    }
+}
+}
+
+.jar-container:active .jar-icon {
+    transform: scale(0.9);
+}
+
+.tap-hint {
+    margin-top: 25px;
+    color: #ff85a1;
+    animation: bounce 2s infinite;
+    font-weight: 700;
+}
+
+@keyframes bounce {
+    0%, 100% {transform: translateY(0);}
+    50% {transform: translateY(-10px);}
+}
+
+/* Modal FIX */
+.modal {
+    position: fixed;
+    top: 0; left: 0; 
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(8px);
+    display: none; /* Kita pake display none/block via JS */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 40px 20px;
+    border-radius: 30px;
+    width: 85%;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    animation: popIn 0.3s ease;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.message-text {
+    color: #ff4d6d;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px; right: 20px;
+    font-size: 25px;
+    color: #ffb3c1;
+    cursor: pointer;
+}
